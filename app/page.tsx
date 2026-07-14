@@ -13,11 +13,11 @@ const PROGRAMS = [
 ];
 
 const COUNTRIES = [
-  { name: "United States", role: "Headquarters", img: "/images/audience.jpg" },
-  { name: "Uganda", role: "Main operations", img: "/images/teaching.jpg" },
-  { name: "Rwanda", role: "Outreach", img: "/images/outreach-women.jpg" },
-  { name: "Kenya", role: "Outreach", img: "/images/field.jpg" },
   { name: "DR Congo", role: "Outreach", img: "/images/children-community.jpg" },
+  { name: "Kenya", role: "Outreach", img: "/images/field.jpg" },
+  { name: "Rwanda", role: "Outreach", img: "/images/outreach-women.jpg" },
+  { name: "Uganda", role: "Main operations", img: "/images/teaching.jpg" },
+  { name: "United States", role: "Headquarters", img: "/images/audience.jpg" },
 ];
 
 const STATS = [
@@ -143,8 +143,8 @@ export default function Home() {
                   <em className={s.italicAccent}>matter.</em>
                 </h2>
                 <p className={s.lead}>
-                  We spend time with children in Uganda, Rwanda, Kenya, and the
-                  DR Congo. We
+                  We spend time with children in the DR Congo, Kenya, Rwanda,
+                  and Uganda. We
                   listen to them, teach God's Word, sing together, offer guidance,
                   and help with practical needs when we can.
                 </p>

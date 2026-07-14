@@ -8,27 +8,15 @@ import s from "../ui.module.css";
 export const metadata: Metadata = {
   title: "Where We Work",
   description:
-    "The Voice of Love Ministry serves from the United States and works alongside communities in Uganda, Rwanda, Kenya, and the DR Congo.",
+    "The Voice of Love Ministry serves from the United States and works alongside communities in the DR Congo, Kenya, Rwanda, and Uganda.",
 };
 
 const COUNTRIES = [
   {
-    name: "United States",
-    role: "Headquarters",
-    img: "/images/audience.jpg",
-    text: "Our United States base supports ministry leadership, worship, fundraising, and the relationships that make our work in East Africa possible.",
-  },
-  {
-    name: "Uganda",
-    role: "Main operations",
-    img: "/images/teaching.jpg",
-    text: "Uganda is the centre of our work in East Africa. Here we gather with children and families for teaching, worship, prayer, and practical support.",
-  },
-  {
-    name: "Rwanda",
+    name: "DR Congo",
     role: "Outreach",
-    img: "/images/outreach-women.jpg",
-    text: "In Rwanda, we spend time with local communities and support outreach focused on women, children, and families.",
+    img: "/images/children-community.jpg",
+    text: "In the Democratic Republic of Congo, we walk with children and families in communities facing real hardship — bringing faith, encouragement, and practical care.",
   },
   {
     name: "Kenya",
@@ -37,10 +25,22 @@ const COUNTRIES = [
     text: "Our work in Kenya is growing through relationships with families and young people, with an emphasis on faith and practical care.",
   },
   {
-    name: "DR Congo",
+    name: "Rwanda",
     role: "Outreach",
-    img: "/images/children-community.jpg",
-    text: "In the Democratic Republic of Congo, we walk with children and families in communities facing real hardship — bringing faith, encouragement, and practical care.",
+    img: "/images/outreach-women.jpg",
+    text: "In Rwanda, we spend time with local communities and support outreach focused on women, children, and families.",
+  },
+  {
+    name: "Uganda",
+    role: "Main operations",
+    img: "/images/teaching.jpg",
+    text: "Uganda is the centre of our work in East Africa. Here we gather with children and families for teaching, worship, prayer, and practical support.",
+  },
+  {
+    name: "United States",
+    role: "Headquarters",
+    img: "/images/audience.jpg",
+    text: "Our United States base supports ministry leadership, worship, fundraising, and the relationships that make our work in East Africa possible.",
   },
 ];
 

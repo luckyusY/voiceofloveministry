@@ -14,11 +14,11 @@ const COLS: [string, [string, string][]][] = [
   [
     "Where We Work",
     [
-      ["United States (HQ)", "/where-we-work"],
-      ["Uganda", "/where-we-work"],
-      ["Rwanda", "/where-we-work"],
-      ["Kenya", "/where-we-work"],
       ["DR Congo", "/where-we-work"],
+      ["Kenya", "/where-we-work"],
+      ["Rwanda", "/where-we-work"],
+      ["Uganda", "/where-we-work"],
+      ["United States (HQ)", "/where-we-work"],
     ],
   ],
   [
