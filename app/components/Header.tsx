@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { DONATIONS_ENABLED } from "../config";
 import styles from "../ui.module.css";
 
 const LINKS: [string, string][] = [
@@ -33,7 +34,7 @@ export default function Header() {
       <div className={styles.topbarWrap}>
         <div className={styles.topbar}>
           <span>Serving children and families through faith and practical care</span>
-          <Link href="/donate">Give monthly &rsaquo;</Link>
+          {DONATIONS_ENABLED && <Link href="/donate">Give monthly &rsaquo;</Link>}
         </div>
       </div>
 
@@ -61,9 +62,11 @@ export default function Header() {
               </Link>
             );
           })}
-          <Link href="/donate" className={styles.donateBtn}>
-            <HeartIcon /> Donate
-          </Link>
+          {DONATIONS_ENABLED && (
+            <Link href="/donate" className={styles.donateBtn}>
+              <HeartIcon /> Donate
+            </Link>
+          )}
         </nav>
 
         <button

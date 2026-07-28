@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import { DONATIONS_ENABLED } from "../config";
 import s from "../ui.module.css";
 
 export const metadata: Metadata = {
@@ -142,7 +143,7 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className={s.newsletter}>
+        {DONATIONS_ENABLED && <section className={s.newsletter}>
           <div className={s.container}>
             <div className={s.newsInner}>
               <div>
@@ -154,7 +155,7 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
-        </section>
+        </section>}
       </main>
 
       <Footer />
