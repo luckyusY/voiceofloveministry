@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import { DONATIONS_ENABLED } from "../config";
 import s from "../ui.module.css";
 
 export const metadata: Metadata = {
@@ -79,7 +80,9 @@ export default function WhatWeDoPage() {
                 We spend time with children, teach God's Word, sing and pray
                 together, and help with practical needs in their communities.
               </p>
-              <Link href="/donate" className={s.btnPrimary}>Help a child today</Link>
+              {DONATIONS_ENABLED && (
+                <Link href="/donate" className={s.btnPrimary}>Help a child today</Link>
+              )}
             </div>
           </div>
         </section>
@@ -215,7 +218,7 @@ export default function WhatWeDoPage() {
           </div>
         </section>
 
-        <section className={s.workCta}>
+        {DONATIONS_ENABLED && <section className={s.workCta}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/children-community.jpg" alt="" className={s.workCtaImage} />
           <div className={s.workCtaVeil} />
@@ -230,7 +233,7 @@ export default function WhatWeDoPage() {
               <Link href="/donate" className={s.btnPrimary}>Give today</Link>
             </Reveal>
           </div>
-        </section>
+        </section>}
       </main>
       <Footer />
     </>

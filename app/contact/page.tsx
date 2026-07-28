@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import { DONATIONS_ENABLED } from "../config";
 import ContactForm from "../components/ContactForm";
 import s from "../ui.module.css";
 
@@ -43,10 +44,13 @@ export default function ContactPage() {
                 <span className={s.kicker}>Reach us</span>
                 <h2 className={s.h2}>Send us a message</h2>
                 <p className={s.lead}>
-                  We will read your message and reply as soon as we can. For
-                  common giving questions, visit our{" "}
-                  <Link href="/donate" className={s.textLink}>donation page</Link>{" "}
-                  first.
+                  We will read your message and reply as soon as we can.
+                  {DONATIONS_ENABLED && (
+                    <> For common giving questions, visit our{" "}
+                      <Link href="/donate" className={s.textLink}>donation page</Link>{" "}
+                      first.
+                    </>
+                  )}
                 </p>
                 <div className={s.contactList}>
                   <p><strong>Headquarters</strong><br />United States</p>
@@ -73,7 +77,7 @@ export default function ContactPage() {
         </section>
 
         {/* CTA */}
-        <section className={s.newsletter}>
+        {DONATIONS_ENABLED && <section className={s.newsletter}>
           <div className={s.container}>
             <div className={s.newsInner}>
               <div>
@@ -83,7 +87,7 @@ export default function ContactPage() {
               <Link href="/donate" className={s.btnPrimary}>Donate now</Link>
             </div>
           </div>
-        </section>
+        </section>}
       </main>
 
       <Footer />

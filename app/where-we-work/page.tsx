@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import { DONATIONS_ENABLED } from "../config";
 import s from "../ui.module.css";
 
 export const metadata: Metadata = {
@@ -90,7 +91,7 @@ export default function WhereWeWorkPage() {
         </section>
 
         {/* CTA */}
-        <section className={s.declaration} style={{ background: "var(--slate)" }}>
+        {DONATIONS_ENABLED && <section className={s.declaration} style={{ background: "var(--slate)" }}>
           <div className={s.container}>
             <Reveal as="figure">
               <blockquote>
@@ -104,7 +105,7 @@ export default function WhereWeWorkPage() {
               </figcaption>
             </Reveal>
           </div>
-        </section>
+        </section>}
       </main>
 
       <Footer />

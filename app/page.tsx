@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import NewsletterForm from "./components/NewsletterForm";
+import { DONATIONS_ENABLED } from "./config";
 import s from "./ui.module.css";
 
 const PROGRAMS = [
@@ -71,9 +72,11 @@ export default function Home() {
                 real help when it&rsquo;s needed.
               </p>
               <div className={s.heroCtas}>
-                <Link href="/donate" className={s.btnPrimary}>
-                  Donate now <Arrow />
-                </Link>
+                {DONATIONS_ENABLED && (
+                  <Link href="/donate" className={s.btnPrimary}>
+                    Donate now <Arrow />
+                  </Link>
+                )}
                 <Link href="/about" className={s.btnOutline}>
                   Meet the ministry
                 </Link>
@@ -122,9 +125,11 @@ export default function Home() {
                     <span className={s.cardTag}>{p.tag}</span>
                     <h3 className={s.h3}>{p.title}</h3>
                     <p>{p.text}</p>
-                    <Link href="/donate" className={s.textLink}>
-                      Help this work <Arrow />
-                    </Link>
+                    {DONATIONS_ENABLED && (
+                      <Link href="/donate" className={s.textLink}>
+                        Help this work <Arrow />
+                      </Link>
+                    )}
                   </div>
                 </Reveal>
               ))}
@@ -148,14 +153,18 @@ export default function Home() {
                   listen to them, teach God's Word, sing together, offer guidance,
                   and help with practical needs when we can.
                 </p>
-                <p className={s.lead}>
-                  A gift helps us return, build trust, and keep that care going.
-                </p>
-                <p style={{ marginTop: "1.6rem" }}>
-                  <Link href="/donate" className={s.btnPrimary}>
-                    Help a child <Arrow />
-                  </Link>
-                </p>
+                {DONATIONS_ENABLED && (
+                  <>
+                    <p className={s.lead}>
+                      A gift helps us return, build trust, and keep that care going.
+                    </p>
+                    <p style={{ marginTop: "1.6rem" }}>
+                      <Link href="/donate" className={s.btnPrimary}>
+                        Help a child <Arrow />
+                      </Link>
+                    </p>
+                  </>
+                )}
               </Reveal>
               <Reveal className={s.splitMedia} delay={100}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -166,7 +175,7 @@ export default function Home() {
         </section>
 
         {/* GIVE TEASER */}
-        <section className={s.give}>
+        {DONATIONS_ENABLED && <section className={s.give}>
           <div className={s.container}>
             <div className={s.giveGrid}>
               <Reveal>
@@ -204,7 +213,7 @@ export default function Home() {
               </Reveal>
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* WHERE WE WORK */}
         <section className={s.section}>

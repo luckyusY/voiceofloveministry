@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Lora } from "next/font/google";
 import DonatePopup from "./components/DonatePopup";
+import { DONATIONS_ENABLED } from "./config";
 import "./globals.css";
 
 const display = Playfair_Display({
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     "God's love",
     "NGO",
     "charity",
-    "donate",
+    ...(DONATIONS_ENABLED ? ["donate"] : []),
     "Democratic Republic of Congo",
     "DR Congo",
     "Kenya",
@@ -61,7 +62,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${display.variable} ${body.variable}`}>
         {children}
-        <DonatePopup />
+        {DONATIONS_ENABLED && <DonatePopup />}
       </body>
     </html>
   );

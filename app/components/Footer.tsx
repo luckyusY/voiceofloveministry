@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DONATIONS_ENABLED } from "../config";
 import styles from "../ui.module.css";
 
 const COLS: [string, [string, string][]][] = [
@@ -24,8 +25,12 @@ const COLS: [string, [string, string][]][] = [
   [
     "Get Involved",
     [
-      ["Donate", "/donate"],
-      ["Give Monthly", "/donate"],
+      ...(DONATIONS_ENABLED
+        ? ([
+            ["Donate", "/donate"],
+            ["Give Monthly", "/donate"],
+          ] as [string, string][])
+        : []),
       ["Our Story", "/about"],
       ["Contact Us", "/contact"],
     ],
