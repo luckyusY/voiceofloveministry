@@ -16,7 +16,7 @@ const COUNTRIES = [
   { name: "DR Congo", role: "Outreach", img: "/images/children-community.jpg" },
   { name: "Kenya", role: "Outreach", img: "/images/field.jpg" },
   { name: "Rwanda", role: "Outreach", img: "/images/outreach-women.jpg" },
-  { name: "Uganda", role: "Main operations", img: "/images/teaching.jpg" },
+  { name: "Uganda", role: "Main operations", img: "/images/community-group.jpg" },
   { name: "United States", role: "Headquarters", img: "/images/audience.jpg" },
 ];
 

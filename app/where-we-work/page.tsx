@@ -33,7 +33,7 @@ const COUNTRIES = [
   {
     name: "Uganda",
     role: "Main operations",
-    img: "/images/teaching.jpg",
+    img: "/images/community-group.jpg",
     text: "Uganda is the centre of our work in East Africa. Here we gather with children and families for teaching, worship, prayer, and practical support.",
   },
   {
