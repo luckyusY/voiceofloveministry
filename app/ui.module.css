@@ -451,3 +451,13 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Field photo gallery (What We Do) */
+.fieldGallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.fieldGalleryItem { position: relative; overflow: hidden; margin: 0; border-radius: 3px; background: var(--bg-alt); }
+.fieldGalleryItem a { display: block; }
+.fieldGalleryItem img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: transform .6s ease; }
+.fieldGalleryItem:hover img { transform: scale(1.04); }
+.fieldGalleryItem figcaption { position: absolute; left: 0; bottom: 0; width: 100%; padding: 2rem 1rem .8rem; color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .04em; background: linear-gradient(0deg, rgba(4,36,56,.84), transparent); pointer-events: none; }
+@media (max-width: 960px) { .fieldGallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .fieldGallery { grid-template-columns: 1fr; } }

@@ -59,6 +59,17 @@ const MOMENTS = [
   },
 ];
 
+const GALLERY = [
+  { src: "/images/women-gathering.jpg", alt: "Women seated together during a community gathering", caption: "Mothers gathered to listen and pray" },
+  { src: "/images/children-listening.jpg", alt: "Children in school uniforms seated close together indoors", caption: "Children ready for the day's teaching" },
+  { src: "/images/worship-clapping.jpg", alt: "Ministry leaders and women clapping and singing together", caption: "Singing and clapping together" },
+  { src: "/images/children-classroom.jpg", alt: "A full room of children seated in rows", caption: "A full room, every child welcome" },
+  { src: "/images/community-group.jpg", alt: "A large group of women and ministry team members standing outdoors", caption: "Standing with the women of the community" },
+  { src: "/images/families-gathering.jpg", alt: "Women and children seated together in a hall", caption: "Families listening side by side" },
+  { src: "/images/children-benches.jpg", alt: "Children seated on wooden benches", caption: "Listening closely" },
+  { src: "/images/children-outdoors.jpg", alt: "A large group of children in blue uniforms standing outdoors", caption: "The children we serve" },
+];
+
 export default function WhatWeDoPage() {
   return (
     <>
@@ -134,6 +145,30 @@ export default function WhatWeDoPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={moment.src} alt={moment.alt} loading="lazy" />
                   <figcaption>{moment.caption}</figcaption>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={s.section}>
+          <div className={s.container}>
+            <Reveal className={`${s.head} ${s.center}`} style={{ margin: "0 auto 2.6rem" }}>
+              <span className={`${s.kicker} ${s.kickerCenter}`}>Photo gallery</span>
+              <h2 className={s.h2}>Faces from our latest gathering</h2>
+              <p className={`${s.lead} ${s.center}`}>
+                Mothers, children, and our team spent the day together in
+                teaching, worship, and prayer.
+              </p>
+            </Reveal>
+            <div className={s.fieldGallery}>
+              {GALLERY.map((photo, index) => (
+                <Reveal as="figure" className={s.fieldGalleryItem} key={photo.src} delay={(index % 4) * 70}>
+                  <a href={photo.src} target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.src} alt={photo.alt} loading="lazy" />
+                  </a>
+                  <figcaption>{photo.caption}</figcaption>
                 </Reveal>
               ))}
             </div>
