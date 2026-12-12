@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import s from "../ui.module.css";
+import { LATEST_UPDATE, UGANDA_PHOTOS } from "../data/latestUpdate";
 
 export const metadata: Metadata = {
   title: "What We Do",
@@ -59,17 +60,6 @@ const MOMENTS = [
   },
 ];
 
-const GALLERY = [
-  { src: "/images/women-gathering.jpg", alt: "Women seated together during a gathering at a refugee camp in Uganda", caption: "Mothers gathered to listen and pray" },
-  { src: "/images/children-listening.jpg", alt: "Children in school uniforms seated close together indoors", caption: "Children ready for the day's teaching" },
-  { src: "/images/worship-clapping.jpg", alt: "Ministry leaders and women clapping and singing together", caption: "Singing and clapping together" },
-  { src: "/images/children-classroom.jpg", alt: "A full room of children seated in rows", caption: "A full room, every child welcome" },
-  { src: "/images/community-group.jpg", alt: "Women from a refugee camp in Uganda standing with the ministry team", caption: "Standing with the women of the camp" },
-  { src: "/images/families-gathering.jpg", alt: "Women and children seated together in a hall", caption: "Families listening side by side" },
-  { src: "/images/children-benches.jpg", alt: "Children seated on wooden benches", caption: "Listening closely" },
-  { src: "/images/children-outdoors.jpg", alt: "Children in blue school uniforms at a refugee camp in Uganda", caption: "The children we serve" },
-];
-
 export default function WhatWeDoPage() {
   return (
     <>
@@ -91,6 +81,32 @@ export default function WhatWeDoPage() {
                 together, and help with practical needs in their communities.
               </p>
               <Link href="/donate" className={s.btnPrimary}>Help a child today</Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="uganda-gallery" className={`${s.section} ${s.updateSection}`}>
+          <div className={s.container}>
+            <Reveal className={`${s.head} ${s.center}`} style={{ margin: "0 auto 2.6rem" }}>
+              <div className={s.updateMeta}>
+                <span className={s.newPill}>New</span>
+                <span>Latest update · Posted {LATEST_UPDATE.posted}</span>
+              </div>
+              <span className={`${s.kicker} ${s.kickerCenter}`}>Uganda · Refugee camp visit</span>
+              <h2 className={s.h2}>{LATEST_UPDATE.title}</h2>
+              <p className={`${s.lead} ${s.center}`}>{LATEST_UPDATE.text}</p>
+            </Reveal>
+            <div className={s.fieldGallery}>
+              {UGANDA_PHOTOS.map((photo, index) => (
+                <Reveal as="figure" className={s.fieldGalleryItem} key={photo.src} delay={(index % 4) * 70}>
+                  <a href={photo.src} target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo.src} alt={photo.alt} loading={index < 4 ? "eager" : "lazy"} />
+                  </a>
+                  <span className={s.photoNew}>New</span>
+                  <figcaption>{photo.caption}</figcaption>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -145,30 +161,6 @@ export default function WhatWeDoPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={moment.src} alt={moment.alt} loading="lazy" />
                   <figcaption>{moment.caption}</figcaption>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={s.section}>
-          <div className={s.container}>
-            <Reveal className={`${s.head} ${s.center}`} style={{ margin: "0 auto 2.6rem" }}>
-              <span className={`${s.kicker} ${s.kickerCenter}`}>Uganda · Refugee camp visit</span>
-              <h2 className={s.h2}>A day with refugee families in Uganda</h2>
-              <p className={`${s.lead} ${s.center}`}>
-                At a refugee camp in Uganda, mothers, children, and our team
-                spent the day together in teaching, worship, and prayer.
-              </p>
-            </Reveal>
-            <div className={s.fieldGallery}>
-              {GALLERY.map((photo, index) => (
-                <Reveal as="figure" className={s.fieldGalleryItem} key={photo.src} delay={(index % 4) * 70}>
-                  <a href={photo.src} target="_blank" rel="noopener">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo.src} alt={photo.alt} loading="lazy" />
-                  </a>
-                  <figcaption>{photo.caption}</figcaption>
                 </Reveal>
               ))}
             </div>

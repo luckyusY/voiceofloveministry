@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import styles from "../ui.module.css";
+import { LATEST_UPDATE } from "../data/latestUpdate";
 
 const LINKS: [string, string][] = [
   ["What We Do", "/what-we-do"],
@@ -32,7 +33,10 @@ export default function Header() {
     <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
       <div className={styles.topbarWrap}>
         <div className={styles.topbar}>
-          <span>Serving children and families through faith and practical care</span>
+          <Link href={LATEST_UPDATE.href} className={styles.topbarNews}>
+            <span className={styles.newPill}>New</span>
+            <span>Photos from our Uganda refugee camp visit &rsaquo;</span>
+          </Link>
           <Link href="/donate">Give monthly &rsaquo;</Link>
         </div>
       </div>

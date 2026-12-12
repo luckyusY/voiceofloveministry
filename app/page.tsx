@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import NewsletterForm from "./components/NewsletterForm";
 import s from "./ui.module.css";
+import { LATEST_UPDATE, UGANDA_PHOTOS } from "./data/latestUpdate";
 
 const PROGRAMS = [
   { tag: "Children & Youth", title: "Time, care, and guidance for children", text: "We teach, listen, sing, and spend time with children so they know they matter to God and to us.", img: "/images/children-gathering.jpg" },
@@ -83,6 +84,32 @@ export default function Home() {
           <div className={s.heroFrame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/hero-worship.jpg" alt="The Voice of Love Ministry worship gathering" />
+          </div>
+        </section>
+
+        {/* LATEST UPDATE */}
+        <section className={s.latestUpdate} aria-labelledby="latest-update-title">
+          <div className={s.container}>
+            <Reveal className={s.latestCard}>
+              <div className={s.latestCopy}>
+                <div className={s.updateMeta}>
+                  <span className={s.newPill}>New</span>
+                  <span>Latest update · Posted {LATEST_UPDATE.posted}</span>
+                </div>
+                <h2 id="latest-update-title" className={s.latestTitle}>{LATEST_UPDATE.title}</h2>
+                <p>{LATEST_UPDATE.text}</p>
+                <Link href={LATEST_UPDATE.href} className={s.btnPrimary}>
+                  See all {UGANDA_PHOTOS.length} new photos <Arrow />
+                </Link>
+              </div>
+              <Link href={LATEST_UPDATE.href} className={s.latestPhotos} aria-label="Open the Uganda photo gallery">
+                {UGANDA_PHOTOS.slice(0, 4).map((photo, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" className={i === 0 ? s.latestPhotoMain : ""} />
+                ))}
+                <span className={s.latestMore}>+{UGANDA_PHOTOS.length - 4} more</span>
+              </Link>
+            </Reveal>
           </div>
         </section>
 
