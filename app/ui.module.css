@@ -482,3 +482,20 @@
 .latestMore { position: absolute; right: .7rem; bottom: .7rem; padding: .35rem .75rem; border-radius: 999px; background: rgba(6,49,79,.85); color: #fff; font-size: .78rem; font-weight: 700; }
 @media (max-width: 860px) { .latestCard { grid-template-columns: 1fr; } .latestPhotos { order: -1; } }
 @media (max-width: 560px) { .topbarNews span:last-child { font-size: .78rem; } }
+
+/* Highlight video (YouTube, click to load) */
+.highlightVideo { margin: 0 auto; max-width: 900px; }
+.highlightFrame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000; box-shadow: 0 24px 50px -30px rgba(6,49,79,.6); }
+.highlightFrame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.highlightPoster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #000; }
+.highlightPoster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, opacity .3s; opacity: .92; }
+.highlightPoster:hover img { transform: scale(1.03); opacity: 1; }
+.highlightPlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .25s; }
+.highlightPlay svg { margin-left: 4px; }
+.highlightPoster:hover .highlightPlay { transform: translate(-50%, -50%) scale(1.08); }
+.highlightBadge { position: absolute; left: .9rem; top: .9rem; padding: .3rem .7rem; border-radius: 999px; background: rgba(6,49,79,.85); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .04em; }
+.highlightCaption { display: flex; flex-direction: column; gap: .25rem; margin-top: .9rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+.highlightCaption strong { color: var(--slate); font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.latestVideo { margin-top: clamp(1.8rem, 4vw, 2.6rem); }
+.galleryVideo { margin-bottom: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 560px) { .highlightPlay { width: 62px; height: 62px; } }

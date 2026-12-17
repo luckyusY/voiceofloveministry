@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import NewsletterForm from "./components/NewsletterForm";
+import HighlightVideo from "./components/HighlightVideo";
 import s from "./ui.module.css";
 import { LATEST_UPDATE, UGANDA_PHOTOS } from "./data/latestUpdate";
 
@@ -109,6 +110,9 @@ export default function Home() {
                 ))}
                 <span className={s.latestMore}>+{UGANDA_PHOTOS.length - 4} more</span>
               </Link>
+            </Reveal>
+            <Reveal className={s.latestVideo} delay={80}>
+              <HighlightVideo />
             </Reveal>
           </div>
         </section>

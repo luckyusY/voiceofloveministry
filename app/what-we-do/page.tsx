@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
+import HighlightVideo from "../components/HighlightVideo";
 import s from "../ui.module.css";
 import { LATEST_UPDATE, UGANDA_PHOTOS } from "../data/latestUpdate";
 
@@ -95,6 +96,9 @@ export default function WhatWeDoPage() {
               <span className={`${s.kicker} ${s.kickerCenter}`}>Uganda · Refugee camp visit</span>
               <h2 className={s.h2}>{LATEST_UPDATE.title}</h2>
               <p className={`${s.lead} ${s.center}`}>{LATEST_UPDATE.text}</p>
+            </Reveal>
+            <Reveal className={s.galleryVideo}>
+              <HighlightVideo />
             </Reveal>
             <div className={s.fieldGallery}>
               {UGANDA_PHOTOS.map((photo, index) => (

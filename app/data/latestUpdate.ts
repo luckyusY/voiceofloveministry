@@ -7,6 +7,14 @@ export const LATEST_UPDATE = {
   href: "/what-we-do#uganda-gallery",
 };
 
+// Highlight video from The Voice of Love TV on YouTube.
+export const HIGHLIGHT_VIDEO = {
+  youtubeId: "tV3X4RnzFt4",
+  title: "Visiting the children we sponsor in Nakivale",
+  caption: "Our team visits Nakivale to see the children whose school fees we pay, and the families we support.",
+  length: "2:47",
+};
+
 export const UGANDA_PHOTOS = [
   { src: "/images/women-gathering.jpg", alt: "Women seated together during a gathering at a refugee camp in Uganda", caption: "Mothers gathered to listen and pray" },
   { src: "/images/children-listening.jpg", alt: "Children in school uniforms seated close together indoors", caption: "Children ready for the day's teaching" },
